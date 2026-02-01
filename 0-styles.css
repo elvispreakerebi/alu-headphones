@@ -1,0 +1,208 @@
+/* Reset CSS */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* CSS Variables */
+:root {
+    /* Colors */
+    --color-primary: #C271FF;
+    --color-secondary: #071629;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --text-color: var(--color-white);
+    --background-color: var(--color-secondary);
+
+    /* Typography */
+    --font-family-base: 'Source Sans Pro', Arial, sans-serif;
+    --font-size-base: 1.6rem;
+    --font-size-small: 1.4rem;
+    --font-size-large: 2.2rem;
+    --font-size-x-large: 3.2rem;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+    --line-height-base: 1.5;
+
+    /* Spacing */
+    --spacing-small: 1rem;
+    --spacing-medium: 2rem;
+    --spacing-large: 4rem;
+    --spacing-x-large: 6rem;
+
+    /* Layout */
+    --container-max-width: 1000px;
+    --header-padding: 2rem 0;
+}
+
+/* Header */
+header {
+    background-color: var(--color-secondary);
+    padding: var(--header-padding);
+}
+
+header > div {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-medium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header img {
+    height: 3.2rem;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    gap: var(--spacing-large);
+}
+
+nav a {
+    text-transform: uppercase;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    transition: opacity 0.3s ease;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+/* Hero Section */
+section {
+    background-image: url('images/headphones_hero_1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spacing-x-large) var(--spacing-medium);
+    position: relative;
+}
+
+section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+section > div {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+section h1 {
+    font-size: var(--font-size-x-large);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-white);
+}
+
+section p {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-white);
+    max-width: 60rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 1.2rem 3rem;
+    border-radius: 2.2rem;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-large);
+    transition: opacity 0.3s ease;
+}
+
+.button:hover {
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    :root {
+        --font-size-x-large: 2.4rem;
+        --spacing-large: 2rem;
+        --spacing-x-large: 4rem;
+    }
+
+    header > div {
+        flex-direction: column;
+        gap: var(--spacing-medium);
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: var(--spacing-small);
+        text-align: center;
+    }
+
+    section {
+        min-height: 50vh;
+        padding: var(--spacing-large) var(--spacing-medium);
+    }
+
+    section h1 {
+        font-size: var(--font-size-large);
+    }
+
+    .button {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    :root {
+        --container-max-width: 90%;
+    }
+}
